@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "regions": ["dub1"],
+  "crons": [{ "path": "/api/notifications/deliver", "schedule": "0 7 * * *" }]
+}
