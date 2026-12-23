@@ -537,6 +537,9 @@
   }
 }
 @media print {
+  .brand img {
+    filter: none !important;
+  }
   body {
     background: #fff !important;
     color: #222 !important;

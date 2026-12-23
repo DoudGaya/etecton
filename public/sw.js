@@ -1,4 +1,4 @@
-const CACHE = "etecton-offline-v4";
+const CACHE = "etecton-offline-v5";
 const STATIC_ASSETS = [
   "/brand/company-logo-v1.png",
   "/brand/company-icon-v1.png",
