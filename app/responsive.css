@@ -186,6 +186,8 @@
   }
   .sidebar-brand {
     justify-content: space-between;
+    gap: 8px;
+    padding: 0 16px;
   }
   .sidebar-brand .brand {
     font-size: 23px;

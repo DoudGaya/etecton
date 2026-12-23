@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PwaProvider } from "@/components/pwa-provider";
+import { brand } from "@/lib/brand";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -22,8 +23,13 @@ export const metadata: Metadata = {
   applicationName: "E-Tecton",
   appleWebApp: { capable: true, title: "E-Tecton", statusBarStyle: "default" },
   icons: {
-    icon: [{ url: "/app-icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/app-icon-192.png", sizes: "192x192", type: "image/png" }],
+    icon: [
+      { url: brand.favicon32, sizes: "32x32", type: "image/png" },
+      { url: brand.favicon16, sizes: "16x16", type: "image/png" },
+      { url: brand.app192, sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: brand.favicon32,
+    apple: [{ url: brand.apple, sizes: "180x180", type: "image/png" }],
   },
   formatDetection: { telephone: false },
 };

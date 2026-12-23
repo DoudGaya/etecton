@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { brand } from "../lib/brand";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
@@ -34,19 +35,19 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#292c32",
     icons: [
       {
-        src: "/app-icon-192.png",
+        src: brand.app192,
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/app-icon-512.png",
+        src: brand.app512,
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/app-icon-512.png",
+        src: brand.maskable,
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

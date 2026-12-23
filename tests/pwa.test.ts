@@ -99,6 +99,9 @@ test("The service worker supports offline startup without caching private record
         url === "/offline" ||
         url.startsWith("/_next/static/") ||
         url.startsWith("/app-icon-") ||
+        url.startsWith("/icons/") ||
+        url.startsWith("/brand/") ||
+        url === "/favicon.ico" ||
         url === "/manifest.webmanifest",
     ),
   );

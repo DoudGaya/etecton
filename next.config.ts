@@ -32,10 +32,26 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
-    "/api/export": ["./app/fonts/Geist-Regular.ttf"],
-    "/api/report-jobs": ["./app/fonts/Geist-Regular.ttf"],
-    "/api/notifications/deliver": ["./app/fonts/Geist-Regular.ttf"],
-    "/api/report-jobs/**/*": ["./app/fonts/Geist-Regular.ttf"],
+    "/api/export": [
+      "./app/fonts/Geist-Regular.ttf",
+      "./public/brand/*.png",
+      "./public/icons/etecton-apex-192-v1.png",
+    ],
+    "/api/report-jobs": [
+      "./app/fonts/Geist-Regular.ttf",
+      "./public/brand/*.png",
+      "./public/icons/etecton-apex-192-v1.png",
+    ],
+    "/api/notifications/deliver": [
+      "./app/fonts/Geist-Regular.ttf",
+      "./public/brand/*.png",
+      "./public/icons/etecton-apex-192-v1.png",
+    ],
+    "/api/report-jobs/**/*": [
+      "./app/fonts/Geist-Regular.ttf",
+      "./public/brand/*.png",
+      "./public/icons/etecton-apex-192-v1.png",
+    ],
   },
   experimental: {
     agentFeedback: true,

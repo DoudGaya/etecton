@@ -416,7 +416,7 @@ export function WorkspaceApp({
         </div>
         <div className="workspace-switcher">
           <span className="workspace-monogram">
-            {snapshot.workspace.company.slice(0, 1)}
+            <Brand small />
           </span>
           <div>
             <strong>{snapshot.workspace.company}</strong>

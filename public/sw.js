@@ -1,5 +1,14 @@
-const CACHE = "etecton-offline-v3";
+const CACHE = "etecton-offline-v4";
 const STATIC_ASSETS = [
+  "/brand/company-logo-v1.png",
+  "/brand/company-icon-v1.png",
+  "/icons/etecton-apex-16-v1.png",
+  "/icons/etecton-apex-32-v1.png",
+  "/icons/etecton-apex-180-v1.png",
+  "/icons/etecton-apex-192-v1.png",
+  "/icons/etecton-apex-512-v1.png",
+  "/icons/etecton-apex-maskable-512-v1.png",
+  "/favicon.ico",
   "/app-icon-192.png",
   "/app-icon-512.png",
   "/manifest.webmanifest",

@@ -1,21 +1,20 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
+import Image from "next/image";
+import { brand } from "@/lib/brand";
 import { X, ArrowUpRight, Inbox, LoaderCircle } from "lucide-react";
 import type { Status } from "@/lib/config";
 export function Brand({ small = false }: { small?: boolean }) {
   return (
-    <div className={`brand ${small ? "small" : ""}`}>
-      <span className="brand-mark">
-        <i />
-        <i />
-        <i />
-      </span>
-      {!small && (
-        <span>
-          E-Tecton<span className="brand-dot">®</span>
-        </span>
-      )}
-    </div>
+    <span className={`brand${small ? " small" : ""}`}>
+      <Image
+        src={small ? brand.icon : brand.logo}
+        alt={brand.name}
+        width={small ? 1254 : 2172}
+        height={small ? 1254 : 724}
+        unoptimized
+      />
+    </span>
   );
 }
 export function Badge({ status }: { status: Status | string }) {

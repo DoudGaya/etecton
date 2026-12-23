@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { db, audit } from "@/lib/db";
 import { errorResponse, AppError } from "@/lib/auth";
 import { sweepReminders } from "@/lib/reminders";
+import { brand } from "@/lib/brand";
 export const maxDuration = 60;
 const escape = (s: string) =>
   s
@@ -64,7 +65,7 @@ export async function GET(request: Request) {
           from: process.env.NOTIFICATION_FROM,
           to: [String(rows[0].email)],
           subject: "E-Tecton · Your workspace updates",
-          html: `<h2>Your project updates</h2>${rows.map((row) => `<p><strong>${escape(String(row.title))}</strong><br/>${escape(String(row.body))}</p>`).join("")}<p>Sign in to your E-Tecton workspace to review the details.</p>`,
+          html: `<div style="background:#fff;padding:16px"><img src="${escape(new URL(brand.logo, process.env.APP_URL || new URL(request.url).origin).href)}" alt="E-Tecton Apex Ltd" width="180" height="60" /></div><h2>Your project updates</h2>${rows.map((row) => `<p><strong>${escape(String(row.title))}</strong><br/>${escape(String(row.body))}</p>`).join("")}<p>Sign in to your E-Tecton workspace to review the details.</p>`,
         }),
         signal: AbortSignal.timeout(10000),
       });

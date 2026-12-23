@@ -3,6 +3,7 @@ import fontkit from "@pdf-lib/fontkit";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import QRCode from "qrcode";
+import { brand } from "./brand";
 import {
   modules,
   type Data,
@@ -37,6 +38,19 @@ export async function makePdfReport(
     ),
     { subset: true },
   );
+  const logo = await doc.embedPng(
+    await readFile(path.join(process.cwd(), "public", brand.logo)),
+  );
+  const icon = await doc.embedPng(
+    await readFile(path.join(process.cwd(), "public", brand.app192)),
+  );
+  const fit = (value: unknown, width: number, size: number) => {
+    let label = clean(value);
+    if (font.widthOfTextAtSize(label, size) <= width) return label;
+    while (label.length && font.widthOfTextAtSize(label + "…", size) > width)
+      label = label.slice(0, -1);
+    return label + "…";
+  };
   doc.setTitle(`${workspace.company} · ${moduleName} report`);
   doc.setAuthor(workspace.company);
   doc.setCreationDate(new Date());
@@ -68,7 +82,8 @@ export async function makePdfReport(
           }),
         );
         page.drawImage(qr, { x: 26, y: 53, width: 101, height: 101 });
-        text(page, String(workspace.company).slice(0, 25), 10, 180, 9);
+        page.drawImage(icon, { x: 8, y: 171, width: 22, height: 22 });
+        text(page, fit(workspace.company, 110, 8), 34, 180, 8);
         text(page, String(row.data.name).slice(0, 25), 10, 35, 9);
         text(page, row.data.staffNumber, 10, 20, 9);
         continue;
@@ -88,8 +103,9 @@ export async function makePdfReport(
         height: 24,
         color: rgb(0.16, 0.19, 0.16),
       });
-      page.drawText(clean(workspace.company).slice(0, 37), {
-        x: 12,
+      page.drawImage(icon, { x: 9, y: 131, width: 20, height: 20 });
+      page.drawText(fit(workspace.company, 195, 9), {
+        x: 36,
         y: 137,
         size: 9,
         font,
@@ -135,7 +151,8 @@ export async function makePdfReport(
     }
     if (!doc.getPageCount()) {
       const page = doc.addPage();
-      text(page, "No approved staff profiles match this report.", 40, 780);
+      page.drawImage(logo, { x: 40, y: 775, width: 150, height: 50 });
+      text(page, "No approved staff profiles match this report.", 40, 750);
     }
     return doc.save();
   }
@@ -145,14 +162,21 @@ export async function makePdfReport(
   const newPage = () => {
     page = doc.addPage([842, 595]);
     pageNo++;
-    page.drawText(clean(workspace.company), {
-      x: 35,
+    page.drawImage(logo, { x: 35, y: 539, width: 138, height: 46 });
+    page.drawText(fit(workspace.company, 617, 17), {
+      x: 190,
       y: 558,
       size: 17,
       font,
       color: rgb(0.16, 0.19, 0.16),
     });
-    text(page, `${workspace.project} · ${workspace.reference}`, 35, 540, 9);
+    text(
+      page,
+      fit(`${workspace.project} · ${workspace.reference}`, 617, 9),
+      190,
+      540,
+      9,
+    );
     text(
       page,
       `${moduleName === "progress" ? "Progress reconciliation" : modules[moduleName as keyof typeof modules]?.title || moduleName}${employee ? " · Individual payslip" : ""}`,

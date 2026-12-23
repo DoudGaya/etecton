@@ -7,8 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Download, RefreshCw, Smartphone, Check, Share } from "lucide-react";
-import { Modal } from "./ui";
+import { Download, RefreshCw, Check, Share } from "lucide-react";
+import { Brand, Modal } from "./ui";
 
 interface InstallPrompt extends Event {
   prompt(): Promise<unknown>;
@@ -188,7 +188,7 @@ export function PwaProvider({ children }: { children: ReactNode }) {
           onClose={() => setHelp(false)}
         >
           <div className="modal-body install-instructions">
-            <Smartphone size={34} />
+            <Brand small />
             <h3>Install on this device</h3>
             <p>
               <strong>Android or computer</strong>
@@ -256,7 +256,7 @@ export function InstallAppPanel() {
   const app = usePwa();
   return (
     <section className="panel install-panel">
-      <Smartphone size={28} />
+      <Brand small />
       <div>
         <h2>E-Tecton on your device</h2>
         <p>
